@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - name: Checkout
+      - name: Checkout ACSER
         uses: actions/checkout@v4
 
-      - name: Install tools
+      - name: Install build tools
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -26,6 +26,14 @@ jobs:
             grub-pc-bin \
             grub-efi-amd64-bin \
             syslinux-common
+
+      - name: Prepare ACSER packages
+        run: |
+          mkdir -p config/package-lists
+
+          if [ -f .github/workflows/config/package-lists/acser.list.chroot ]; then
+            cp .github/workflows/config/package-lists/acser.list.chroot config/package-lists/
+          fi
 
       - name: Configure ACSER
         run: |
@@ -38,7 +46,7 @@ jobs:
             --iso-application "ACSER OS 2.0" \
             --iso-volume "ACSER_OS_2"
 
-      - name: Build
+      - name: Build ACSER
         run: sudo lb build
 
       - name: Upload ISO
