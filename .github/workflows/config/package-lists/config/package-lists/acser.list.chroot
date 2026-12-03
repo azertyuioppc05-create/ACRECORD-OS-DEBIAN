@@ -1,0 +1,22 @@
+
+# ACSER OS 2.0 applications
+
+live-boot
+live-config
+systemd-sysv
+
+# Desktop
+xfce4
+xfce4-terminal
+lightdm
+thunar
+
+# Network
+network-manager
+
+# Applications
+firefox-esr
+nano
+vim
+sudo
+htop
