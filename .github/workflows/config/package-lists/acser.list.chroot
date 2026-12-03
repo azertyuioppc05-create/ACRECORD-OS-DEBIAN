@@ -1,0 +1,14 @@
+
+live-boot
+live-config
+systemd-sysv
+xfce4
+xfce4-terminal
+lightdm
+thunar
+network-manager
+firefox-esr
+nano
+vim
+sudo
+htop
